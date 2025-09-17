@@ -15,6 +15,7 @@ function addBorders(event) {
         signaturePart = "";
       }
 
+      
       // Aggiunge border alle immagini solo nel corpo
       let updatedMain = mainPart.replace(/<img(.*?)>/g, function(match, p1) {
         // Escludi immagine firma se ha queste dimensioni
