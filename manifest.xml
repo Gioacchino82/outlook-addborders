@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="MailApp">
+
+  <Id>f5e5a1a9-1234-4567-89ab-abcdefabcdef</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>TuoNome</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Add Borders"/>
+  <Description DefaultValue="Aggiunge bordi alle immagini nella mail in composizione (escluse le firme)."/>
+  <IconUrl DefaultValue="https://Gioacchino82.github.io/outlook-addborders/icon.png"/>
+  <HighResolutionIconUrl DefaultValue="https://Gioacchino82.github.io/outlook-addborders/icon.png"/>
+  <SupportUrl DefaultValue="https://Gioacchino82.github.io/outlook-addborders"/>
+
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+
+  <Requirements>
+    <Sets DefaultMinVersion="1.8">
+      <Set Name="Mailbox"/>
+    </Sets>
+  </Requirements>
+
+  <Permissions>ReadWriteItem</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" Version="1.0">
+    <Hosts>
+      <Host xsi:type="Mailbox">
+        <CommandSurface>
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="msgComposeGroup">
+                <Label resid="groupLabel"/>
+                <Control xsi:type="Button" id="addBorderButton">
+                  <Label resid="buttonLabel"/>
+                  <Supertip>
+                    <Title resid="buttonLabel"/>
+                    <Description resid="buttonDescription"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="icon16"/>
+                    <bt:Image size="32" resid="icon32"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>addBorders</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </CommandSurface>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="icon16" DefaultValue="https://Gioacchino82.github.io/outlook-addborders/icon.png"/>
+        <bt:Image id="icon32" DefaultValue="https://Gioacchino82.github.io/outlook-addborders/icon.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="functionFile" DefaultValue="https://Gioacchino82.github.io/outlook-addborders/functions.js"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="groupLabel" DefaultValue="Tools"/>
+        <bt:String id="buttonLabel" DefaultValue="Aggiungi bordi"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="buttonDescription" DefaultValue="Aggiunge bordi alle immagini nella mail (escluse le firme)."/>
+      </bt:LongStrings>
+    </Resources>
+    <FunctionFile resid="functionFile"/>
+  </VersionOverrides>
+</OfficeApp>
